@@ -147,7 +147,7 @@ export function Footer({ settings }: { settings: FooterSettings }) {
             © {new Date().getFullYear()} {settings.name} Pvt Ltd. All Rights Reserved.
           </p>
           <p>
-            Designed by{" "}
+            Powered by{" "}
             <a
               href="https://levatahq.com"
               target="_blank"
