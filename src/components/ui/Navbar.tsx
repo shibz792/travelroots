@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { PlanTripButton } from "@/components/planning/PlanTripButton";
 import { siteConfig } from "@/data/site";
 
 const toursDropdown = [
@@ -145,10 +146,9 @@ export function Navbar({ phone }: { phone: string }) {
             {phone}
           </a>
           <ThemeToggle />
-          <Button
-            className="rounded-full bg-brand-coral text-white shadow-brand hover:bg-brand-coral-dark"
-            render={<Link href="/contact">Start Planning</Link>}
-          />
+          <PlanTripButton className="rounded-full bg-brand-coral text-white shadow-brand hover:bg-brand-coral-dark">
+            Start Planning
+          </PlanTripButton>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -204,14 +204,12 @@ export function Navbar({ phone }: { phone: string }) {
                   <Phone className="h-4 w-4" />
                   {phone}
                 </a>
-                <Button
+                <PlanTripButton
                   className="mt-2 rounded-full bg-brand-coral text-white hover:bg-brand-coral-dark"
-                  render={
-                    <Link href="/contact" onClick={() => setOpen(false)}>
-                      Start Planning
-                    </Link>
-                  }
-                />
+                  onClickExtra={() => setOpen(false)}
+                >
+                  Start Planning
+                </PlanTripButton>
               </nav>
             </SheetContent>
           </Sheet>

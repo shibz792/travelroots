@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
-import { getSiteSettings } from "@/lib/queries";
+import { getAllCountries, getSiteSettings } from "@/lib/queries";
+import { PlanningProvider } from "@/components/planning/PlanningProvider";
+import { PlanningModal } from "@/components/planning/PlanningModal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
@@ -47,13 +49,14 @@ export default async function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getSiteSettings();
+  const [settings, countries] = await Promise.all([getSiteSettings(), getAllCountries()]);
 
   return (
-    <>
+    <PlanningProvider>
       <Navbar phone={settings.phone1} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
-    </>
+      <PlanningModal countries={countries} />
+    </PlanningProvider>
   );
 }

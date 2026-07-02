@@ -5,7 +5,7 @@ import { CalendarDays, Check, Clock, MapPin, Users, X } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { Badge } from "@/components/ui/badge";
 import { TourCard } from "@/components/ui/TourCard";
-import { BookingInquiryForm } from "@/components/forms/BookingInquiryForm";
+import { PlanTripButton } from "@/components/planning/PlanTripButton";
 import { CTASection } from "@/components/sections/CTASection";
 import { formatLKR } from "@/data/tours";
 import { getAllTours, getTourBySlug } from "@/lib/queries";
@@ -245,11 +245,20 @@ export default async function TourDetailPage({
                   Ready to book this trip?
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Send us an inquiry and our team will confirm availability within one business day.
+                  Answer a few quick questions and our team will confirm availability within one
+                  business day.
                 </p>
-                <div className="mt-5">
-                  <BookingInquiryForm tourTitle={tour.title} />
-                </div>
+                <PlanTripButton
+                  size="lg"
+                  className="mt-5 w-full rounded-full bg-brand-coral text-white hover:bg-brand-coral-dark"
+                  prefill={{
+                    destination: tour.country,
+                    tourSlug: tour.slug,
+                    tourTitle: tour.title,
+                  }}
+                >
+                  Inquire About This Tour
+                </PlanTripButton>
               </div>
             </div>
           </div>
@@ -271,6 +280,11 @@ export default async function TourDetailPage({
         headline={`Have Questions About ${tour.title}?`}
         subtext="Our travel experts are happy to help you plan every detail, from flights to the right hotel rooms for your group."
         primaryCTA="Contact Us"
+        planningPrefill={{
+          destination: tour.country,
+          tourSlug: tour.slug,
+          tourTitle: tour.title,
+        }}
       />
     </>
   );

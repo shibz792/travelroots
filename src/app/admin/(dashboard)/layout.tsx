@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   Compass,
   Image as ImageIcon,
+  Inbox,
   LayoutDashboard,
   LogOut,
   MessageSquareQuote,
@@ -21,6 +22,7 @@ export const metadata = {
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/admin/tours", label: "Tours", icon: Compass },
   { href: "/admin/blog", label: "Blog Posts", icon: Newspaper },
   { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },

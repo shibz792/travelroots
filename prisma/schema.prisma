@@ -72,6 +72,24 @@ model Testimonial {
   createdAt DateTime @default(now())
 }
 
+model Inquiry {
+  id          String   @id @default(cuid())
+  source      String
+  name        String
+  email       String
+  phone       String
+  message     String?  @db.Text
+  travelType  String?
+  travelers   Int?
+  destination String?
+  budget      String?
+  timing      String?
+  tourSlug    String?
+  tourTitle   String?
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
 model SiteSettings {
   id            Int      @id @default(1)
   name          String

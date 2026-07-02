@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { Compass, Image as ImageIcon, MessageSquareQuote, Newspaper } from "lucide-react";
+import { Compass, Image as ImageIcon, Inbox, MessageSquareQuote, Newspaper } from "lucide-react";
 import { prisma } from "@/lib/db";
 
 export default async function AdminDashboardPage() {
-  const [tourCount, blogCount, galleryCount, testimonialCount] = await Promise.all([
-    prisma.tour.count(),
-    prisma.blogPost.count(),
-    prisma.galleryImage.count(),
-    prisma.testimonial.count(),
-  ]);
+  const [newInquiryCount, tourCount, blogCount, galleryCount, testimonialCount] =
+    await Promise.all([
+      prisma.inquiry.count({ where: { status: "new" } }),
+      prisma.tour.count(),
+      prisma.blogPost.count(),
+      prisma.galleryImage.count(),
+      prisma.testimonial.count(),
+    ]);
 
   const cards = [
+    { href: "/admin/inquiries", label: "New Inquiries", count: newInquiryCount, icon: Inbox },
     { href: "/admin/tours", label: "Tours", count: tourCount, icon: Compass },
     { href: "/admin/blog", label: "Blog Posts", count: blogCount, icon: Newspaper },
     { href: "/admin/gallery", label: "Gallery Images", count: galleryCount, icon: ImageIcon },
@@ -29,7 +32,7 @@ export default async function AdminDashboardPage() {
         Manage your tours, content and site settings from here.
       </p>
 
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((card) => (
           <Link
             key={card.href}

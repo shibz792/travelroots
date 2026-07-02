@@ -14,6 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { PlanTripButton } from "@/components/planning/PlanTripButton";
+
 export function Hero({ countries }: { countries: string[] }) {
   const router = useRouter();
   const [destination, setDestination] = useState<string>("");
@@ -82,15 +84,12 @@ export function Hero({ countries }: { countries: string[] }) {
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Button
+            <PlanTripButton
               size="lg"
               className="rounded-full bg-brand-coral px-8 text-base font-bold text-white shadow-brand hover:bg-brand-coral-dark"
-              render={
-                <Link href="/tours">
-                  Start Planning Your Trip <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              }
-            />
+            >
+              Start Planning Your Trip <ArrowRight className="ml-1 h-4 w-4" />
+            </PlanTripButton>
             <Button
               size="lg"
               variant="outline"
