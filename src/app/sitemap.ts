@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getAllBlogPosts, getAllTours } from "@/lib/queries";
 import { siteUrl } from "@/lib/env";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [tours, blogPosts] = await Promise.all([getAllTours(), getAllBlogPosts()]);
 
