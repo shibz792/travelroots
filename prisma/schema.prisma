@@ -1,0 +1,91 @@
+// Prisma schema for Travel Roots
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tour {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  destination    String
+  country        String
+  title          String
+  tagline        String
+  summary        String   @db.Text
+  heroImage      String
+  images         String[]
+  price          Int
+  childPrice     Int?
+  currency       String   @default("LKR")
+  duration       String
+  nights         Int
+  days           Int
+  groupSize      String?
+  familyFriendly Boolean  @default(true)
+  tags           String[]
+  priceTiers     Json?
+  highlights     String[]
+  itinerary      Json
+  inclusions     String[]
+  exclusions     String[]
+  featured       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  excerpt    String   @db.Text
+  content    String[]
+  coverImage String
+  date       DateTime @default(now())
+  readTime   String
+  category   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  src       String
+  alt       String
+  country   String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  location  String
+  quote     String   @db.Text
+  rating    Int      @default(5)
+  trip      String
+  createdAt DateTime @default(now())
+}
+
+model SiteSettings {
+  id            Int      @id @default(1)
+  name          String
+  tagline       String
+  description   String   @db.Text
+  foundedYear   Int
+  address       String
+  phone1        String
+  phone2        String?
+  email         String
+  hoursWeekday  String
+  hoursSaturday String
+  facebook      String?
+  instagram     String?
+  linkedin      String?
+  updatedAt     DateTime @updatedAt
+}
