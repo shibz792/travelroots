@@ -146,7 +146,17 @@ export function Footer({ settings }: { settings: FooterSettings }) {
           <p>
             © {new Date().getFullYear()} {settings.name} Pvt Ltd. All Rights Reserved.
           </p>
-          <p>Made with care for everyone who loves to explore.</p>
+          <p>
+            Designed by{" "}
+            <a
+              href="https://levatahq.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/70 hover:text-white"
+            >
+              Levata
+            </a>
+          </p>
         </div>
       </div>
     </footer>
